@@ -1,7 +1,7 @@
 package link.yologram.api.v1.domain.pms.model
 
 import io.swagger.v3.oas.annotations.media.Schema
-import link.yologram.api.v1.domain.cms.enum.Section
+import link.yologram.api.v1.domain.cms.enums.Section
 import java.time.LocalDateTime
 
 @Schema(description = "게시글 상세")
