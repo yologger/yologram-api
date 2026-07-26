@@ -1,4 +1,4 @@
-package link.yologram.api.v1.domain.tech.article.exception
+package link.yologram.api.v1.domain.tech.news.exception
 
 import link.yologram.api.v1.global.exception.ErrorResponse
 import org.springframework.core.Ordered
@@ -8,12 +8,12 @@ import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.ExceptionHandler
 import org.springframework.web.bind.annotation.RestControllerAdvice
 
-@RestControllerAdvice(basePackages = ["link.yologram.api.v1.domain.tech.article"])
+@RestControllerAdvice(basePackages = ["link.yologram.api.v1.domain.tech.news"])
 @Order(Ordered.HIGHEST_PRECEDENCE)
-class TechArticleExceptionHandler {
+class TechNewsExceptionHandler {
 
-    @ExceptionHandler(InvalidTechArticleCursorException::class)
-    fun handleInvalidCursor(e: InvalidTechArticleCursorException): ResponseEntity<ErrorResponse> {
+    @ExceptionHandler(InvalidTechNewsCursorException::class)
+    fun handleInvalidCursor(e: InvalidTechNewsCursorException): ResponseEntity<ErrorResponse> {
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(ErrorResponse(e.message, e.errorCode))
     }
 }

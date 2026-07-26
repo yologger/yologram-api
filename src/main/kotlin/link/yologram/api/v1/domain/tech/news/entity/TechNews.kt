@@ -1,16 +1,16 @@
-package link.yologram.api.v1.domain.tech.article.entity
+package link.yologram.api.v1.domain.tech.news.entity
 
 import jakarta.persistence.*
-import link.yologram.api.v1.domain.tech.article.enums.TechArticleStatus
+import link.yologram.api.v1.domain.tech.news.enums.TechNewsStatus
 import java.time.LocalDateTime
 
 /**
- * 테크 아티클 — worker가 수집·요약해 쌓는 tech_article 테이블의 조회 전용 매핑.
+ * 테크 뉴스 — worker가 수집·요약해 쌓는 tech_news 테이블의 조회 전용 매핑.
  * api-v1은 읽기만 하므로 전 필드 val (쓰기·상태 전이는 worker 소관).
  */
 @Entity
-@Table(name = "tech_article")
-class TechArticle(
+@Table(name = "tech_news")
+class TechNews(
     @Id
     val id: Long = 0,
 
@@ -35,7 +35,7 @@ class TechArticle(
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
-    val status: TechArticleStatus,
+    val status: TechNewsStatus,
 
     @Column(nullable = false, updatable = false)
     val createdAt: LocalDateTime = LocalDateTime.now(),
