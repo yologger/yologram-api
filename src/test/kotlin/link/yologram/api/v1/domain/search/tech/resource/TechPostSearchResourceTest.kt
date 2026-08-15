@@ -9,7 +9,7 @@ import link.yologram.api.v1.domain.search.exception.BlankSearchKeywordException
 import link.yologram.api.v1.domain.search.exception.SearchExceptionHandler
 import link.yologram.api.v1.domain.search.exception.SearchPageTooDeepException
 import link.yologram.api.v1.domain.search.exception.SearchUnavailableException
-import link.yologram.api.v1.domain.search.tech.model.TechPostSearchSort
+import link.yologram.api.v1.domain.search.tech.model.TechSearchSort
 import link.yologram.api.v1.domain.search.tech.service.TechPostSearchService
 import link.yologram.api.v1.domain.ums.exception.AuthTokenInvalidException
 import link.yologram.api.v1.domain.ums.resolver.AuthenticatedAdminUserResolver
@@ -115,7 +115,7 @@ class TechPostSearchResourceTest {
                 keyword = eq("제미나이"),
                 page = eq(0),
                 size = eq(10),
-                sort = eq(TechPostSearchSort.RELEVANCE),
+                sort = eq(TechSearchSort.RELEVANCE),
                 viewerUid = isNull(),
             )
         }
@@ -135,7 +135,7 @@ class TechPostSearchResourceTest {
                 keyword = eq("제미나이"),
                 page = eq(2),
                 size = eq(20),
-                sort = eq(TechPostSearchSort.LATEST),
+                sort = eq(TechSearchSort.LATEST),
                 viewerUid = isNull(),
             )
         }

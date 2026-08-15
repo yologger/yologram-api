@@ -1,7 +1,7 @@
 package link.yologram.api.v1.domain.search.tech.repository
 
 import link.yologram.api.v1.domain.search.tech.document.TechPostDocument
-import link.yologram.api.v1.domain.search.tech.model.TechPostSearchSort
+import link.yologram.api.v1.domain.search.tech.model.TechSearchSort
 import org.opensearch.client.opensearch.OpenSearchClient
 import org.opensearch.client.opensearch._types.SortOrder
 import org.opensearch.client.opensearch._types.query_dsl.Operator
@@ -28,7 +28,7 @@ class TechPostSearchRepository(
         val totalCount: Long,
     )
 
-    fun search(keyword: String, from: Int, size: Int, sort: TechPostSearchSort): Result {
+    fun search(keyword: String, from: Int, size: Int, sort: TechSearchSort): Result {
         val request = SearchRequest.Builder()
             .index(INDEX_ALIAS)
             .from(from)
@@ -48,11 +48,11 @@ class TechPostSearchRepository(
             }
             .apply {
                 when (sort) {
-                    TechPostSearchSort.RELEVANCE -> {
+                    TechSearchSort.RELEVANCE -> {
                         sort { s -> s.score { it.order(SortOrder.Desc) } }
                         sort { s -> s.field { f -> f.field(FIELD_CREATED_AT).order(SortOrder.Desc) } }
                     }
-                    TechPostSearchSort.LATEST -> {
+                    TechSearchSort.LATEST -> {
                         sort { s -> s.field { f -> f.field(FIELD_CREATED_AT).order(SortOrder.Desc) } }
                         sort { s -> s.score { it.order(SortOrder.Desc) } }
                     }
