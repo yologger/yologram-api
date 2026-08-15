@@ -19,7 +19,8 @@ class AdminTechPostIndexingServiceTest {
     private val postRepository = mock<TechPostRepository>()
     private val publisher = mock<TechIndexingMessagePublisher>()
 
-    private val service = AdminTechPostIndexingService(postRepository, publisher)
+    // 쪼개기 로직은 AdminTechIndexingPublisher에 있다 — 목이 아니라 실물을 끼워 발행 결과를 그대로 검증한다
+    private val service = AdminTechPostIndexingService(postRepository, AdminTechIndexingPublisher(publisher))
 
     private fun publishedMessages(): List<TechIndexingMessage> {
         val captor = argumentCaptor<TechIndexingMessage>()
