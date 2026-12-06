@@ -4,7 +4,7 @@
 
 Spring Boot MVC (Kotlin) API 서버. ECS Fargate에서 운영.
 
-> 기술 스택은 README.md, 구현 기능·설계 근거는 루트 docs/done.md, 구현 시 따라야 할 제약·참고는 docs/rules.md 참조.
+> 기술 스택은 README.md, 구현 기능·설계 근거는 루트 레포(yologger/yologram)의 [docs/done.md](https://github.com/yologger/yologram/blob/master/docs/done.md), 구현 시 따라야 할 제약·참고는 [docs/rules.md](https://github.com/yologger/yologram/blob/master/docs/rules.md) 참조. 루트 docs는 이 레포에 없다.
 
 ## 주요 파일
 
@@ -33,7 +33,7 @@ Spring Boot MVC (Kotlin) API 서버. ECS Fargate에서 운영.
 - application-local.yaml: 로컬 개발 (AWS Parameter Store)
 - application-prod.yaml: 프로덕션 (AWS Parameter Store, instance-profile)
 - 설정값은 AWS Parameter Store에서 주입 (/yologram/service/yologram-api_{ENV}/). local은 [prod, local] 순 import — 나중 선언이 우선이라 local 경로 값(cache.data.redis.host=localhost 등)이 prod를 덮음
-- hbm2ddl: local=update, prod=validate — prod 테이블 생성·변경은 수동 DDL (정책·ENUM 함정은 docs/rules.md)
+- hbm2ddl: local=update, prod=validate — prod 테이블 생성·변경은 수동 DDL (정책·ENUM 함정은 루트 [docs/rules.md](https://github.com/yologger/yologram/blob/master/docs/rules.md))
 
 ## 인증 (코딩 규칙)
 
@@ -43,7 +43,7 @@ Spring Boot MVC (Kotlin) API 서버. ECS Fargate에서 운영.
 - 어드민: admin_user 분리 테이블 + 전용 JWT(yologram.auth.admin-jwt.*, audience yologram.admin). @AuthenticatedAdminUser + AuthenticatedAdminUserResolver 주입. 유저↔어드민 토큰 상호 불인정
 - 인증 예외(AuthToken*)는 GlobalExceptionHandler에서 전역 처리 (ums 외 도메인 컨트롤러에서도 401 보장)
 - access token은 stateless JWT (서버 미저장). validate-token은 로그인 직후 replica lag 회피 위해 master DB 트랜잭션으로 조회
-- (동작·정책·refresh token 계획은 docs/done.md, docs/todos.md 참조)
+- (동작·정책·refresh token 계획은 루트 [docs/done.md](https://github.com/yologger/yologram/blob/master/docs/done.md), [docs/todos.md](https://github.com/yologger/yologram/blob/master/docs/todos.md) 참조)
 
 ## 이메일 인증 / SES (코딩 규칙)
 
@@ -65,7 +65,7 @@ Spring Boot MVC (Kotlin) API 서버. ECS Fargate에서 운영.
 - 카테고리 매핑 교체는 @Modifying 벌크 delete 후 재삽입 (derived delete는 flush 순서로 uk 충돌)
 - 응답 DTO의 section 필드는 "TECH" 고정 문자열 (web 계약 유지)
 - 패키지명에 `enum`(Java 예약어) 금지 — QueryDSL APT가 import 생성 못 함. enums 사용
-- (데이터 모델·엔드포인트·설계 근거는 docs/done.md, QueryDSL 사용 기준·경로 규칙은 docs/rules.md 참조)
+- (데이터 모델·엔드포인트·설계 근거는 루트 [docs/done.md](https://github.com/yologger/yologram/blob/master/docs/done.md), QueryDSL 사용 기준·경로 규칙은 [docs/rules.md](https://github.com/yologger/yologram/blob/master/docs/rules.md) 참조)
 
 ## 비동기 (@Async)
 
@@ -95,4 +95,7 @@ Spring Boot MVC (Kotlin) API 서버. ECS Fargate에서 운영.
 
 - Docker (amazoncorretto:17-alpine, jar copy only)
 - ECS Fargate
-- GitHub Actions: Gradle build (--build-cache) → ECR push → ECS 재배포
+- GitHub Actions: .github/workflows/yologram-api.yaml — master push 시 배포(.md만 변경 시 제외), workflow_dispatch 수동 실행 가능
+- 흐름: Gradle build (--build-cache) → ECR push (태그 {branch}-{commit SHA 8자리} + latest) → ECS 재배포 → services-stable 대기
+- 결과 알림: Discord 봇 (Secrets DISCORD_BOT_TOKEN, DISCORD_CHANNEL_ID)
+- 인프라(ECS·ECR·API Gateway 등)는 별도 레포 yologger-terraform
