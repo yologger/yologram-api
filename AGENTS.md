@@ -1,4 +1,4 @@
-# yologram-api-v1 프로젝트 지침
+# yologram-api 프로젝트 지침
 
 ## 프로젝트 개요
 
@@ -32,7 +32,7 @@ Spring Boot MVC (Kotlin) API 서버. ECS Fargate에서 운영.
 - application.yaml: 공통 설정 (OTLP endpoint placeholder)
 - application-local.yaml: 로컬 개발 (AWS Parameter Store)
 - application-prod.yaml: 프로덕션 (AWS Parameter Store, instance-profile)
-- 설정값은 AWS Parameter Store에서 주입 (/yologram/service/yologram-api-v1_{ENV}/). local은 [prod, local] 순 import — 나중 선언이 우선이라 local 경로 값(cache.data.redis.host=localhost 등)이 prod를 덮음
+- 설정값은 AWS Parameter Store에서 주입 (/yologram/service/yologram-api_{ENV}/). local은 [prod, local] 순 import — 나중 선언이 우선이라 local 경로 값(cache.data.redis.host=localhost 등)이 prod를 덮음
 - hbm2ddl: local=update, prod=validate — prod 테이블 생성·변경은 수동 DDL (정책·ENUM 함정은 docs/rules.md)
 
 ## 인증 (코딩 규칙)

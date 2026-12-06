@@ -7,9 +7,9 @@ plugins {
     id("io.spring.dependency-management") version "1.1.7"
 }
 
-group = "link.yologram.api.v1"
+group = "link.yologram.api"
 version = "0.0.1-SNAPSHOT"
-description = "yologram-api-v1"
+description = "yologram-api"
 
 java {
     toolchain {

@@ -3,7 +3,7 @@ server:
 
 spring:
   application:
-    name: yologram-api-v1
+    name: yologram-api
   autoconfigure:
     exclude:
       - org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration
@@ -72,12 +72,12 @@ yologram:
     from-address: no-reply@yologram.link
   auth:
     jwt:
-      secret:   # /yologram/service/yologram-api-v1_{ENV}/yologram.auth.jwt.secret
+      secret:   # /yologram/service/yologram-api_{ENV}/yologram.auth.jwt.secret
       expire: 86400
       issuer: yologram.link
       audience: yologram.client
     admin-jwt:
-      secret:   # /yologram/service/yologram-api-v1_{ENV}/yologram.auth.admin-jwt.secret
+      secret:   # /yologram/service/yologram-api_{ENV}/yologram.auth.admin-jwt.secret
       expire: 86400
       issuer: yologram.link
       audience: yologram.admin
@@ -102,19 +102,19 @@ management:
       probability: 1.0
   otlp:
     tracing:
-      endpoint:   # /yologram/service/yologram-api-v1_{ENV}/management.otlp.tracing.endpoint
+      endpoint:   # /yologram/service/yologram-api_{ENV}/management.otlp.tracing.endpoint
       headers:
-        Authorization:  # /yologram/service/yologram-api-v1_{ENV}/management.otlp.tracing.headers.Authorization
+        Authorization:  # /yologram/service/yologram-api_{ENV}/management.otlp.tracing.headers.Authorization
     metrics:
       export:
-        url:    # /yologram/service/yologram-api-v1_{ENV}/management.otlp.metrics.export.url
+        url:    # /yologram/service/yologram-api_{ENV}/management.otlp.metrics.export.url
         step: 1m
         headers:
-          Authorization:  # /yologram/service/yologram-api-v1_{ENV}/management.otlp.metrics.export.headers.Authorization
+          Authorization:  # /yologram/service/yologram-api_{ENV}/management.otlp.metrics.export.headers.Authorization
     logging:
-      endpoint:   # /yologram/service/yologram-api-v1_{ENV}/management.otlp.logging.endpoint
+      endpoint:   # /yologram/service/yologram-api_{ENV}/management.otlp.logging.endpoint
       headers:
-        Authorization:  # /yologram/service/yologram-api-v1_{ENV}/management.otlp.logging.headers.Authorization
+        Authorization:  # /yologram/service/yologram-api_{ENV}/management.otlp.logging.headers.Authorization
   opentelemetry:
     resource-attributes:
       service.name: ${spring.application.name}

@@ -1,1 +1,1 @@
-rootProject.name = "yologram-api-v1"
+rootProject.name = "yologram-api"

@@ -1,4 +1,4 @@
-# yologram-api-v1
+# yologram-api
 
 Spring Boot MVC (Kotlin) API 서버.
 
